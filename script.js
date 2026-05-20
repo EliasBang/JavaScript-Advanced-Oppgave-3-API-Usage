@@ -1,12 +1,13 @@
+import { createBasicCard } from "./modules/createCards.js";
+import { filters } from "./modules/filters.js";
+
 // DOMs
 // Search
 const searchResults = document.querySelector(".search-results");
 const searchInput = document.getElementById("search-input");
-const searchDismiss = document.querySelector("main");
 
 // Top anime
 const topAnimes = document.querySelector("#top-animes");
-const topFilterBtns = document.querySelectorAll(".filter-btn");
 
 // ACTION EVENTS:
 // Search event
@@ -22,112 +23,33 @@ searchInput.addEventListener("keydown", (e) => {
 });
 
 // Event to dismiss the search results
-searchDismiss.addEventListener("click", (e) => {
+document.addEventListener("click", (e) => {
   e.preventDefault();
-  searchResults.replaceChildren();
+  const detailedCard = document.querySelector(".detailed-card");
+  const clickedOnImage = Array.from(document.querySelectorAll(".image")).some(
+    (img) => img.contains(e.target),
+  );
+
+  if (searchResults.hasChildNodes()) {
+    if (
+      (!detailedCard?.contains(e.target) && !clickedOnImage) ||
+      (searchResults.contains(e.target) &&
+        !searchResults.contains(detailedCard) &&
+        !clickedOnImage)
+    )
+      searchResults.replaceChildren();
+  } else if (
+    !detailedCard?.contains(e.target) &&
+    topAnimes.childElementCount === 1 &&
+    !clickedOnImage
+  ) {
+    topAnimes.replaceChildren();
+    fetchTopAnimes();
+  }
 });
-
-// Initialize filters
-let filters = {
-  none: true,
-  airing: false,
-  upcoming: false,
-  bypopularity: false,
-  favorite: false,
-};
-
-const [airing, upcoming, bypopularity, favorite] = topFilterBtns;
-const buttons = {
-  airing,
-  upcoming,
-  bypopularity,
-  favorite,
-};
-
-// Events for fetching Top animes
 
 // On page load event
 if (filters.none) fetchTopAnimes();
-
-// Airing filter event
-airing.addEventListener("click", () => {
-  // Set active
-  if (!filters.airing) {
-    // Reset filters
-    resetFilters();
-
-    filters.none = false;
-    filters.airing = true;
-  }
-
-  // Set inactive
-  else resetFilters();
-
-  // Renders the btn as active or not
-  renderButtons();
-
-  fetchTopAnimes();
-});
-
-// Upcoming filter event
-upcoming.addEventListener("click", () => {
-  // Set active
-  if (!filters.upcoming) {
-    // Reset filters
-    resetFilters();
-
-    filters.none = false;
-    filters.upcoming = true;
-  }
-
-  // Set inactive
-  else resetFilters();
-
-  // Renders the btn as active or not
-  renderButtons();
-
-  fetchTopAnimes();
-});
-
-// byPopularity filter event
-bypopularity.addEventListener("click", () => {
-  // Set active
-  if (!filters.bypopularity) {
-    // Reset filters
-    resetFilters();
-
-    filters.none = false;
-    filters.bypopularity = true;
-  }
-
-  // Set inactive
-  else resetFilters();
-
-  // Renders the btn as active or not
-  renderButtons();
-
-  fetchTopAnimes();
-});
-
-// Favorite filter event
-favorite.addEventListener("click", () => {
-  // Set active
-  if (!filters.favorite) {
-    // Reset filters
-    resetFilters();
-
-    filters.none = false;
-    filters.favorite = true;
-  }
-
-  // Set inactive
-  else resetFilters();
-
-  // Renders the btn as active or not
-  renderButtons();
-
-  fetchTopAnimes();
-});
 
 // ACTION FUNCTIONS:
 async function search(query, type = "", limit = 5) {
@@ -172,7 +94,7 @@ async function search(query, type = "", limit = 5) {
   });
 }
 
-async function fetchTopAnimes(limit = 8) {
+export async function fetchTopAnimes(limit = 12) {
   // Filter options are "airing", "upcoming", "bypopularity" and "favorite"
   // Sets up url search parameters
   let params;
@@ -218,98 +140,3 @@ async function fetchTopAnimes(limit = 8) {
     topAnimes.append(createBasicCard(e, imageUrl, topAnimes));
   });
 }
-
-// HELPER FUNCTIONS
-// Creates basic card
-const createBasicCard = (e, pImage = "N/A", insertLocation) => {
-  const card = document.createElement("div");
-  card.classList.add("basic-card");
-
-  const title = document.createElement("h3");
-  title.textContent = e.title;
-  const link = document.createElement("a");
-  link.textContent = "Link to MAL";
-  link.href = e.url;
-  const image = document.createElement("img");
-  image.src = pImage;
-  image.style.borderRadius = "1rem";
-  image.addEventListener("click", () => {
-    insertLocation.replaceChildren(createDetailedCard(e, pImage));
-  });
-
-  card.append(title, link, image);
-
-  return card;
-};
-
-// Creates a more detailed version of the info cards
-const createDetailedCard = (e, pImage = "N/A") => {
-  // Card
-  const card = document.createElement("div");
-  card.classList.add("detailed-card");
-
-  // Title
-  const title = document.createElement("h2");
-  title.textContent = e.title;
-
-  // Synopsis
-  const synopsis = document.createElement("p");
-  synopsis.textContent = e.synopsis;
-
-  // Episode count
-  const episodes = document.createElement("p");
-  episodes.textContent = e.episodes ? e.episodes : "N/A";
-  const episodesSpan = document.createElement("span");
-  episodesSpan.textContent = "Episodes: ";
-  episodesSpan.style.fontWeight = "bold";
-  episodes.prepend(episodesSpan);
-
-  // Score
-  const score = document.createElement("p");
-  score.textContent = e.score ? e.score : "N/A";
-  const scoreSpan = document.createElement("span");
-  scoreSpan.textContent = "Score: ";
-  scoreSpan.style.fontWeight = "bold";
-  score.prepend(scoreSpan);
-
-  // Aired
-  const aired = document.createElement("p");
-  aired.textContent = e.aired.string ? e.aired.string : "N/A";
-  const airedSpan = document.createElement("span");
-  airedSpan.textContent = "Aired: ";
-  airedSpan.style.fontWeight = "bold";
-  aired.prepend(airedSpan);
-
-  // Link
-  const link = document.createElement("a");
-  link.textContent = "Link to MyAnimeList entry";
-  link.href = e.url;
-  link.style.display = "block";
-
-  // Image
-  const image = document.createElement("img");
-  image.src = pImage;
-
-  card.append(title, synopsis, episodes, score, aired, link, image);
-
-  return card;
-};
-
-// Resets the filters
-const resetFilters = () => {
-  filters = {
-    none: true,
-    airing: false,
-    upcoming: false,
-    byPopularity: false,
-    filterFavorite: false,
-  };
-};
-
-// Toggles buttons between active and inactive state
-// Dette var fullt ut min ide og jeg gjorde 75% selv, men jeg fikk hjelp av AI til å fikse problemer med løsningen min. Hovedsakelig syntax fix.
-const renderButtons = () => {
-  for (const [key, button] of Object.entries(buttons)) {
-    button.classList.toggle("btnActive", filters[key]);
-  }
-};

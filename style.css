@@ -24,10 +24,16 @@ html {
 
 a {
   text-decoration: none;
+  color: var(--blue);
 }
 
 body {
-  background-color: var(--bg-color);
+  background: #17113c;
+  background: linear-gradient(
+    0deg,
+    rgba(23, 17, 60, 1) 50%,
+    rgba(23, 13, 92, 1) 100%
+  );
   color: var(--text-color);
   width: 99svw;
   overflow: auto;
@@ -39,6 +45,7 @@ header {
   padding: 1rem 0;
   min-height: fit-content;
   backdrop-filter: blur(10px);
+  z-index: 1;
 }
 
 main {
@@ -52,39 +59,77 @@ img {
 }
 
 .anime-container {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   overflow: auto;
-  max-width: 80svw;
+  flex-wrap: wrap;
+  max-width: 70svw;
   min-width: 20svw;
   min-height: fit-content;
+  justify-content: center;
   border: var(--cream-white) solid 1px;
   border-radius: 1rem;
   gap: 1rem;
+  padding: 0 0 1rem;
 }
 
 .basic-card {
   display: flex;
   flex-direction: column;
-  align-content: space-between;
-  flex-wrap: wrap;
   align-items: center;
   max-width: 22rem;
   padding: 0 1rem 1rem;
+  position: relative;
+}
+
+.basic-card img {
+  margin-top: auto;
+}
+
+.basic-card::after {
+  content: "";
+  background-color: var(--inactive-color);
+  border-radius: 1rem;
+  width: 50%;
+  height: 4px;
+  top: 100%;
+  left: 25%;
+  position: absolute;
 }
 
 .basic-card img:hover {
   transform: scale(1.05);
 }
 
+.btn-active#airing {
+  background-color: var(--green);
+}
+
+.btn-active#popularity {
+  background-color: var(--blue);
+}
+
+.btn-active#favorited {
+  background-color: var(--red);
+}
+
+.btn-active#upcoming {
+  background-color: #e0c34f;
+}
+
 .detailed-card {
-  max-width: 60rem;
+  max-width: 50rem;
+  padding: 1rem;
+  grid-area: 1 / 2 / 1 / span 2;
 }
 
 .filter-btn {
-  margin: 0 1rem 1rem 0;
+  margin: 0 0.5rem 1rem;
   padding: 0.3rem 0.6rem;
   border-radius: 1rem;
   border: var(--cream-white) solid 1px;
+  cursor: pointer;
+  background-color: var(--inactive-color);
 }
 
 .search-container::before {
@@ -103,25 +148,9 @@ img {
   justify-content: space-evenly;
 }
 
-#airing {
-  background-color: #00d73d;
-}
-
-#popularity {
-  background-color: var(--blue);
-}
-
-#favorited {
-  background-color: var(--red);
-}
-
 #search-input {
   border-radius: 1rem;
   padding: 0.2rem 0.5rem;
   width: 15rem;
   text-align: start;
-}
-
-#upcoming {
-  background-color: #e0c34f;
 }
