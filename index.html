@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="script.js"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <header>
+        <div class="search-container">
+            <form action="">
+                <label for="search-input">Search</label>
+                <input id="search-input" type="search" placeholder="One Piece, tv/movie (optional)">
+            </form>
+            <div class="search-results">
+            </div>
+        </div>
+    </header>
+    <main>
+        <h1>Jikan Anime API example</h1>
+        <h3>Top anime</h3>
+        <section>
+            <div>
+                <button id="airing" class="filter-btn">Airing</button>
+                <button id="upcoming" class="filter-btn">Upcoming</button>
+                <button id="popularity" class="filter-btn">Popularity</button>
+                <button id="favorited" class="filter-btn">Most Favorited</button>
+            </div>
+            <div id="top-animes" class="anime-container"></div>
+
+        </section>
+
+        <h3>Some other anime category</h3>
+        <section class="anime-container">
+
+        </section>
+    </main>
+    <footer>
+
+    </footer>
+</body>
+
+</html>
